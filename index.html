@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Man's Birthday Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div id="floating-hearts"></div>
+
+<!-- Floating music player -->
+<div id="music-widget">
+  <button id="music-toggle" aria-label="Play our song">▶</button>
+  <span id="music-label">Play our song</span>
+</div>
+<audio id="bg-audio" loop preload="none">
+  <source src="assets/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating share / QR button -->
+<div id="share-widget">
+  <button id="share-toggle" aria-label="Show QR code to share">▤</button>
+</div>
+
+<div class="modal-overlay hidden" id="qr-modal">
+  <div class="modal-box">
+    <h3>📱 QUICK SHARE</h3>
+    <p>Once you've uploaded this site somewhere (Netlify, GitHub Pages, etc.), paste the link below to turn it into a QR code he can scan.</p>
+    <input type="url" id="qr-url-input" placeholder="https://your-site-link.com">
+    <div id="qr-output"></div>
+    <div class="modal-actions">
+      <button class="btn-pixel small" id="btn-generate-qr">GENERATE</button>
+    </div>
+    <button class="modal-close" id="btn-close-qr">close</button>
+  </div>
+</div>
+
+<main class="cabinet">
+
+  <!-- SCREEN 1: START -->
+  <section class="screen active" id="screen-start">
+    <div class="eyebrow">PLAYER 2 DETECTED</div>
+    <h1 class="title-glow">MY MAN'S<br>BIRTHDAY QUEST</h1>
+    <p class="subtitle">a very unofficial, extremely biased celebration of<br><span class="name-tag">Carl Lean I. Villena</span></p>
+    <div class="insert-coin">PRESS START TO BEGIN</div>
+    <button class="btn-pixel" id="btn-start">▶ START GAME</button>
+    <div class="lives">❤ ❤ ❤ &nbsp; LEVEL 1 / 3</div>
+  </section>
+
+  <!-- SCREEN 2: GAME -->
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <div class="hud-item">SCORE<br><span id="score">0</span></div>
+      <div class="hud-item">TIME<br><span id="timer">20</span></div>
+      <div class="hud-item">GOAL<br><span id="goal">15</span></div>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-label">LOVE METER</div>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+    </div>
+    <div class="game-instructions" id="game-instructions">
+      Catch the hearts before time runs out — need <span id="goal-inline">15</span> to level up!
+    </div>
+    <div class="game-field" id="game-field"></div>
+    <div class="game-over hidden" id="game-over">
+      <p id="game-over-text"></p>
+      <button class="btn-pixel small" id="btn-retry">↻ RETRY</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: LEVEL UP TRANSITION -->
+  <section class="screen" id="screen-levelup">
+    <div class="levelup-burst">🎉</div>
+    <h2 class="title-glow">LEVEL UP!</h2>
+    <p class="subtitle">Bonus level unlocked...</p>
+    <button class="btn-pixel" id="btn-claim">🎁 ENTER MEMORY LANE</button>
+  </section>
+
+  <!-- SCREEN 4: MEMORY LANE SLIDESHOW -->
+  <section class="screen" id="screen-memories">
+    <div class="eyebrow">BONUS LEVEL</div>
+    <h2 class="title-glow small">MEMORY LANE</h2>
+    <div class="slide-counter"><span id="slide-current">1</span> / <span id="slide-total">1</span></div>
+
+    <div class="slideshow" id="slideshow">
+      <div class="slide-viewport" id="slide-viewport"></div>
+      <button class="slide-nav slide-prev" id="slide-prev" aria-label="Previous slide">‹</button>
+      <button class="slide-nav slide-next" id="slide-next" aria-label="Next slide">›</button>
+    </div>
+
+    <p class="slide-caption" id="slide-caption"></p>
+
+    <div class="slide-dots" id="slide-dots"></div>
+
+    <button class="btn-pixel small hidden" id="btn-continue">CONTINUE ➜</button>
+  </section>
+
+  <!-- SCREEN 5: SURPRISE -->
+  <section class="screen" id="screen-surprise">
+    <div class="achievement">🏆 ACHIEVEMENT UNLOCKED</div>
+    <h2 class="title-glow small">HAPPY BIRTHDAY,<br>MAHAL KO</h2>
+
+    <div class="message-card" id="message-card">
+      <p id="message-text"></p>
+      <p class="signature">— your player one 💕</p>
+    </div>
+
+    <button class="btn-pixel small" id="btn-to-outro">THE END ➜</button>
+  </section>
+
+  <!-- SCREEN 6: OUTRO -->
+  <section class="screen" id="screen-outro">
+    <div class="outro-hearts">💙 💗 💙</div>
+    <h2 class="title-glow small">THANKS FOR<br>PLAYING</h2>
+    <div class="outro-credits">
+      A Birthday Quest
+      <span class="role">STARRING</span>
+      My Masiken (Carl) as Player Two
+      <span class="role">WRITTEN &amp; DIRECTED BY</span>
+      Your Player One
+      <span class="role">SPECIAL THANKS</span>
+      Every memory on this page
+      <span class="role">NEXT LEVEL</span>
+      Loading forever... 💫
+    </div>
+    <p class="subtitle">Happy birthday, mahal. Here's to co-op mode, always.</p>
+    <button class="btn-pixel small" id="btn-replay">↻ PLAY AGAIN</button>
+  </section>
+
+</main>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
